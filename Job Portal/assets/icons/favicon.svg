@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="cf-fav" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#cf-fav)"/>
+  <path d="M10 10.5C10 9.67 10.67 9 11.5 9H22C22.83 9 23.5 9.67 23.5 10.5C23.5 11.33 22.83 12 22 12H13V15H20C20.83 15 21.5 15.67 21.5 16.5C21.5 17.33 20.83 18 20 18H13V22.5C13 23.33 12.33 24 11.5 24C10.67 24 10 23.33 10 22.5V10.5Z" fill="#FFFFFF"/>
+  <circle cx="21" cy="21.5" r="2.5" fill="#22D3EE"/>
+</svg>

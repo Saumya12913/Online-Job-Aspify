@@ -1,0 +1,60 @@
+/* CareerForge — Responsive Layout & Mobile Guarantees */
+
+@media (max-width: 1023px) {
+  #app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 272px !important;
+    transform: translateX(-100%);
+    box-shadow: var(--cf-shadow-lg);
+  }
+
+  #app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  #app-sidebar.sidebar-collapsed .sidebar-label,
+  #app-sidebar.sidebar-collapsed .sidebar-section-title,
+  #app-sidebar.sidebar-collapsed .sidebar-badge,
+  #app-sidebar.sidebar-collapsed .sidebar-brand-text,
+  #app-sidebar.sidebar-collapsed .sidebar-role-pill {
+    display: inline-flex;
+  }
+
+  #app-sidebar.sidebar-collapsed .sidebar-nav-btn {
+    justify-content: flex-start;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  #sidebar-backdrop.active {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-kanban-col {
+    flex: 0 0 84vw;
+  }
+
+  #modal-dialog-panel {
+    margin: 0.5rem;
+    max-height: calc(100vh - 1rem);
+  }
+}
+
+/* Prevent horizontal overflow from wide tables or flex children */
+#main-content-area,
+.cf-page-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

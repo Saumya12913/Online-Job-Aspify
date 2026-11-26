@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="cf-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="cf-accent" x1="12" y1="10" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#cf-grad)"/>
+  <path d="M13 13.5C13 12.6716 13.6716 12 14.5 12H26.5C27.3284 12 28 12.6716 28 13.5C28 14.3284 27.3284 15 26.5 15H16V18.5H24C24.8284 18.5 25.5 19.1716 25.5 20C25.5 20.8284 24.8284 21.5 24 21.5H16V26.5C16 27.3284 15.3284 28 14.5 28C13.6716 28 13 27.3284 13 26.5V13.5Z" fill="url(#cf-accent)"/>
+  <circle cx="25.5" cy="25.5" r="3" fill="#22D3EE"/>
+</svg>

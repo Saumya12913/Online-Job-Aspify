@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerForge — Intelligent Job Portal &amp; Placement Readiness Platform</title>
+  <meta name="description" content="CareerForge is an intelligent SaaS job portal, ATS-style keyword analyzer, placement readiness scorer, and recruitment management platform." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0B1120',
+              800: '#0F172A',
+              700: '#1E293B',
+            },
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              800: '#3730A3',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- ==================== DEMO AUTHENTICATION / ROLE PORTAL ==================== -->
+  <div id="auth-screen" class="min-h-screen cf-grid-bg flex flex-col justify-between hidden">
+    <!-- Top Public Bar -->
+    <header class="w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/75 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="./assets/images/logo.svg" alt="CareerForge Logo" class="w-9 h-9 rounded-xl shadow-sm" />
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">CareerForge</span>
+            <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">Placement Suite</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            Demo Authentication Mode (LocalStorage)
+          </span>
+          <button id="auth-theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <!-- Populated by JS -->
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Role Selection Hero -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div class="max-w-3xl mx-auto text-center mb-10 lg:mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-5">
+          <span>Task 5 • Full Stack Architecture &amp; Placement Intelligence</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+          Hire Smarter. <span class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent">Launch Careers Faster.</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+          Explore CareerForge from every perspective. Select a demo role below to enter its dedicated workspace—powered by live <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">LocalStorage</code> state with zero backend required.
+        </p>
+      </div>
+
+      <!-- Explicit Demo Auth Notice -->
+      <div class="max-w-4xl mx-auto mb-8 rounded-xl border border-blue-200 dark:border-blue-900/70 bg-blue-50/80 dark:bg-blue-950/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" id="auth-notice-icon"></div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong class="font-semibold text-slate-900 dark:text-white">Demo Authentication Notice:</strong> Accounts are simulated locally in your browser for evaluation and interview demonstrations. No passwords, servers, or external emails are used.
+          </p>
+        </div>
+        <button id="auth-reset-demo-btn" type="button" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-blue-300 dark:border-blue-800 bg-white dark:bg-slate-900 text-blue-700 dark:text-cyan-300 hover:bg-blue-50 dark:hover:bg-slate-800 transition">
+          Reset Demo Data
+        </button>
+      </div>
+
+      <!-- Three Role Cards -->
+      <div id="role-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <!-- Rendered dynamically by auth.js so account status (active/deactivated) reflects live Admin state -->
+      </div>
+
+      <!-- Platform Highlights Strip -->
+      <div class="max-w-5xl mx-auto mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="cf-card p-4 text-center">
+          <p class="font-display text-2xl font-bold text-indigo-600 dark:text-indigo-400" id="auth-stat-jobs">14+</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Curated Tech Roles</p>
+        </div>
+        <div class="cf-card p-4 text-center">
+          <p class="font-display text-2xl font-bold text-blue-600 dark:text-cyan-400">6-Stage</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kanban Application Tracker</p>
+        </div>
+        <div class="cf-card p-4 text-center">
+          <p class="font-display text-2xl font-bold text-violet-600 dark:text-violet-400">9 Topics</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Interactive Interview Prep</p>
+        </div>
+        <div class="cf-card p-4 text-center">
+          <p class="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400">PDF/TXT</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Rule-Based Resume Matcher</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+      CareerForge &bull; Built with HTML5, CSS3, Tailwind CSS &amp; Vanilla ES6+ JavaScript &bull; Demo Frontend Architecture
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN SAAS APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="min-h-screen flex hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="app-sidebar" class="bg-white dark:bg-[#0d1322] border-r border-slate-200 dark:border-slate-800/90 flex flex-col justify-between shrink-0 select-none h-screen sticky top-0">
+      <!-- Brand + Collapse Toggle -->
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div class="sidebar-brand-wrap h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
+          <button id="sidebar-brand-home" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+            <img src="./assets/images/logo.svg" alt="CareerForge" class="w-8 h-8 rounded-lg shrink-0 shadow-xs" />
+            <div class="sidebar-brand-text leading-tight">
+              <span class="font-display font-bold text-base text-slate-900 dark:text-white block">CareerForge</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">SaaS Portal</span>
+            </div>
+          </button>
+          <button id="sidebar-collapse-btn" type="button" title="Collapse sidebar" aria-label="Collapse sidebar" class="hidden lg:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <!-- Icon populated by JS -->
+          </button>
+        </div>
+
+        <!-- Active Role Indicator -->
+        <div class="sidebar-role-pill px-4 pt-4 pb-2">
+          <div id="sidebar-role-badge" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="min-w-0">
+              <p class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Active Workspace</p>
+              <p id="sidebar-role-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">Job Seeker</p>
+            </div>
+            <span id="sidebar-role-dot" class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="sidebar-nav" aria-label="Main Navigation" class="px-3 py-2 space-y-1 flex-1">
+          <!-- Dynamically populated per role -->
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Utility -->
+      <div class="p-3 border-t border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
+        <button id="sidebar-switch-role-btn" type="button" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">
+          <span class="shrink-0" id="icon-switch-role"></span>
+          <span class="sidebar-label">Switch Demo Role</span>
+        </button>
+        <button id="sidebar-reset-btn" type="button" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          <span class="shrink-0" id="icon-reset-demo"></span>
+          <span class="sidebar-label">Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+      <!-- Top Sticky Header -->
+      <header class="h-16 bg-white/90 dark:bg-[#0d1322]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/90 sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <!-- Mobile Menu Trigger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <!-- Populated by JS -->
+          </button>
+
+          <!-- Global Search Bar -->
+          <form id="global-search-form" class="relative flex-1 max-w-md hidden sm:block">
+            <span id="global-search-icon" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></span>
+            <input id="global-search-input" type="search" placeholder="Quick search jobs, skills, candidates..." class="w-full pl-9 pr-14 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition" />
+            <kbd class="hidden md:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">/</kbd>
+          </form>
+
+          <!-- Mobile Page Title -->
+          <span id="mobile-header-title" class="sm:hidden font-display font-bold text-base text-slate-900 dark:text-white truncate">Dashboard</span>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+            Demo Mode
+          </span>
+
+          <!-- Theme Toggle -->
+          <button id="app-theme-toggle" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <!-- Populated by JS -->
+          </button>
+
+          <!-- Notification Bell & Panel -->
+          <div class="relative">
+            <button id="notifications-btn" type="button" title="Notifications" aria-label="Notifications" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span id="notifications-bell-icon"></span>
+              <span id="notifications-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">0</span>
+            </button>
+
+            <!-- Notification Dropdown Panel -->
+            <div id="notifications-panel" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl z-50 overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Notifications</h3>
+                  <p id="notifications-subtext" class="text-[11px] text-slate-500 dark:text-slate-400">Workspace updates &amp; alerts</p>
+                </div>
+                <button id="notifications-mark-all-btn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">Mark all read</button>
+              </div>
+              <div id="notifications-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" class="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              <div id="header-user-avatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 text-white text-xs font-bold flex items-center justify-center shrink-0">AS</div>
+              <div class="hidden md:block text-left leading-tight">
+                <p id="header-user-name" class="text-xs font-semibold text-slate-900 dark:text-white max-w-[120px] truncate">Aarav Sharma</p>
+                <p id="header-user-role" class="text-[10px] text-slate-500 dark:text-slate-400 capitalize">Job Seeker</p>
+              </div>
+              <span id="header-chevron-icon" class="text-slate-400"></span>
+            </button>
+
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl z-50 overflow-hidden py-1.5">
+              <div class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800">
+                <p id="dropdown-user-name" class="text-sm font-semibold text-slate-900 dark:text-white truncate">Aarav Sharma</p>
+                <p id="dropdown-user-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">aarav@careerforge.demo</p>
+              </div>
+              <div id="dropdown-quick-links" class="py-1">
+                <!-- Role-specific quick links populated by JS -->
+              </div>
+              <div class="border-t border-slate-100 dark:border-slate-800 pt-1">
+                <button id="dropdown-switch-role" type="button" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                  Switch Demo Role
+                </button>
+                <button id="dropdown-logout" type="button" class="w-full text-left px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2">
+                  Sign Out (Demo)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Route Outlet -->
+      <main id="main-content-area" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <!-- Active view renders here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONTAINER ==================== -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-dialog-panel" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden cf-animate-in">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <h2 id="modal-title" class="font-display font-bold text-lg text-slate-900 dark:text-white truncate">Modal Title</h2>
+          <p id="modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 hidden"></p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto flex-1">
+        <!-- Dynamic modal content -->
+      </div>
+      <div id="modal-footer" class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80 flex items-center justify-end gap-3 shrink-0 hidden">
+        <!-- Dynamic modal buttons -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Application Entry Module -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
